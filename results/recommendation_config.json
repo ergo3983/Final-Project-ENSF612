@@ -1,0 +1,35 @@
+{
+  "seed": 612,
+  "requested_users": 1000,
+  "evaluated_users": 1000,
+  "eligible_users": 131209,
+  "k_values": [
+    5,
+    10,
+    20
+  ],
+  "chunk_size": 1000000,
+  "prior_order_product_rows": 32434489,
+  "catalogue_size": 49688,
+  "split": "prior orders for inputs; labelled final train orders for held out answers",
+  "sample": "uniform sample without replacement, including users without neighbours",
+  "global_popularity": "product occurrence count in prior orders",
+  "personal_frequency": "per user product occurrence count in prior orders; global popularity fill",
+  "lsh_neighbours": "unchanged Part 6b weighted votes; distinct prior buyer popularity fill",
+  "metric_averaging": "macro average across the same users for all methods",
+  "coverage_denominator": "all product IDs in data/products.csv",
+  "timing": "sequential warm process generation at max K, excluding setup and metrics; single run",
+  "setup_seconds": {
+    "load_and_prepare": 1.8529755829999999,
+    "count_prior_purchases": 2.1655888329999997
+  },
+  "python": "3.9.6",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "machine": "arm64",
+  "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "pyarrow": "21.0.0",
+    "matplotlib": "3.9.4"
+  }
+}
