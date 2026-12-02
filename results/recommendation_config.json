@@ -1,7 +1,7 @@
 {
   "seed": 612,
-  "requested_users": 1000,
-  "evaluated_users": 1000,
+  "requested_users": 5000,
+  "evaluated_users": 5000,
   "eligible_users": 131209,
   "k_values": [
     5,
@@ -20,8 +20,8 @@
   "coverage_denominator": "all product IDs in data/products.csv",
   "timing": "sequential warm process generation at max K, excluding setup and metrics; single run",
   "setup_seconds": {
-    "load_and_prepare": 1.8529755829999999,
-    "count_prior_purchases": 2.1655888329999997
+    "load_and_prepare": 1.8918049170000002,
+    "count_prior_purchases": 2.727386
   },
   "python": "3.9.6",
   "platform": "macOS-15.7.9-arm64-arm-64bit",
