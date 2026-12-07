@@ -32,7 +32,6 @@ If this code is distributed to you via a .zip that contains the .csv and .parque
 From the project folder, run:
 
 ```bash
-git lfs install
 git lfs pull
 python3 -m venv .venv
 source .venv/bin/activate
