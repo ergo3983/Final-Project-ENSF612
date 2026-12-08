@@ -22,30 +22,47 @@ Install Python and Git LFS.
 | -------- | ------ | ---- | --- | -- |
 | [Git Large File System Installer page](https://git-lfs.com/) | `brew install git-lfs` | `sudo apt update && sudo apt install git-lfs` | `sudo dnf install git-lfs` | `sudo pacman -S git-lfs` |
 
-Then run `git lfs install` once per account to set up global git hooks.
+Then run `git lfs install` once per account to configure Git LFS.
 
 Without Git LFS, the .csv and .parquet files will not be downloaded. Only small files will be downloaded containing pointers for Git LFS to retrieve the full files.
 
-If this code is distributed to you via a .zip that contains the .csv and .parquet files then Git LFS is unncessary as you already have the large files.
+If you received a ZIP containing the actual CSV and Parquet data, skip the Git LFS commands below. A ZIP containing only pointer files does not include the actual data.
 
 #### Setting up Python:
 From the project folder, run:
 
+**macOS/Linux**
+
 ```bash
+git lfs install
 git lfs pull
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-recommendations.txt scipy mlxtend
 ```
 
+**Windows PowerShell**
+
+Install Git LFS using the Windows installer linked above, then run:
+
+```powershell
+git lfs install
+git lfs pull
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-recommendations.txt scipy mlxtend
+```
+
+The Windows commands use the environment's Python directly, so activation is not required.
+
 Git LFS stores the CSV and Parquet files. The `mlxtend` package is used to check frequent itemset results against FP-Growth.
 
 ## Running the notebooks
 
 Open the project folder in VS Code or Jupyter and select the `.venv` Python kernel.
+On Windows, select `.venv\Scripts\python.exe`.
 Run cells from top to bottom.
 
-1. `Database_Loading.ipynb` prepares the data and creates baskets & transaction histories. If the data files are already downloaded with Git LFS then this file does not need to be run.
+1. `Database_Loading.ipynb` prepares the data and creates baskets and transaction histories. Skip this notebook only if the required processed Parquet files are already available in `processed/`.
 
 For clustering, run these files in order:
 
